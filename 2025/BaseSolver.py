@@ -3,11 +3,7 @@ from aocd.models import Puzzle
 
 class BaseSolver(Puzzle):
     def __init__(self, filename):
-        if os.name == 'nt':
-            path = os.getcwd().split('\\')
-        else:
-            path = os.getcwd().split('/')
-        year = int(path[len(path) - 1])
+        year = int(os.path.basename(os.path.dirname(os.path.abspath(filename))))
         day = int(os.path.basename(filename)[3:-3])
         Puzzle.__init__(self, year=year, day=day)
         print(f'Puzzle {year}/{day}: {self.title}')
