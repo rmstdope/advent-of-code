@@ -55,9 +55,7 @@ class Solver(BaseSolver):
         for y in range(len(grid)):
             for x in range(len(grid[0]) - 1):
                 for x2 in range(x + 1, len(grid[0])):
-                    dx = x2 - x
                     for y2 in range(y, len(grid)):
-                        yx = y2 - y
                         if self.is_tree(grid, x, y, x2, y2):
                             sum2 += 1
         return str(sum1 if not part2 else sum2)
